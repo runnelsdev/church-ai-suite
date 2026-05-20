@@ -3,7 +3,6 @@
 AI-assisted operational systems for modern churches and multi-campus organizations.
 
 > **Positioning:** This repository demonstrates operational modernization concepts for churches — reducing friction across staff, campuses, volunteers, communication, compliance, and training while keeping humans in the loop.
-
 ---
 
 ## Overview
@@ -39,13 +38,19 @@ The Church AI Suite explores practical AI-assisted operational systems designed 
 
 ## Architecture
 
-> _Insert architecture diagrams in `docs/` and reference them here._
+See [`docs/architecture.md`](docs/architecture.md) for detailed system, onboarding, and compliance diagrams.
 
-```
-[ Intake / Forms ] -> [ Workflow Orchestration ] -> [ RMS / PCO ]
-                              |
-                              v
-                   [ AI-Assisted Reporting ] -> [ Operational Dashboards ]
+```mermaid
+flowchart LR
+    A[Intake / Forms] --> B[Workflow Orchestration]
+    B --> C[Rock RMS]
+    B --> D[Planning Center]
+    B --> E[Netchex Payroll]
+    B --> F[Slack Notifications]
+    C --> G[AI-Assisted Reporting]
+    D --> G
+    E --> G
+    G --> H[Operational Dashboards]
 ```
 
 ## Workflow Example
@@ -67,7 +72,18 @@ The Church AI Suite explores practical AI-assisted operational systems designed 
 
 ## Screenshots
 
-> _Add dashboards, workflow maps, and interface visuals here._
+Operational visualizations are maintained as diagrams in [`docs/architecture.md`](docs/architecture.md). Example: the human-in-the-loop review pattern.
+
+```mermaid
+flowchart LR
+    A[AI Suggestion] --> B{Human Review}
+    B -->|Approve| C[Action Taken]
+    B -->|Edit| D[Refined Action]
+    B -->|Reject| E[Manual Path]
+    C --> F[Audit Log]
+    D --> F
+    E --> F
+```
 
 ## Lessons Learned
 
